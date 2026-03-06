@@ -873,7 +873,7 @@ class ModuleInfo(InfoObject):
         super().__init__(infofile)
         lex = lex_me_harder(
             infofile,
-            ['header:internal', 'header:public', 'header:external', 'requires',
+            ['header:internal', 'header:public', 'header:external', 'requires', 'recommended'
              'os_features', 'arch', 'isa', 'cc', 'comment', 'warning'],
             ['defines', 'internal_defines', 'libs', 'frameworks', 'module_info'],
             {
@@ -932,6 +932,7 @@ class ModuleInfo(InfoObject):
         self.isa = lex.isa
         self.os_features = lex.os_features
         self.requires = lex.requires
+        self.recommended = lex.recommended
         self.warning = combine_lines(lex.warning)
         self._parse_module_info(lex)
 
